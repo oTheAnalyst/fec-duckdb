@@ -1,13 +1,13 @@
 {
   "cm26": {
     "url": "https://cg-519a459a-0ea3-42c2-b7bc-fa1143481f74.s3-us-gov-west-1.amazonaws.com/bulk-downloads/2026/cm26.zip",
-    "etag": "0cad0ec3f9f962e4e37098e8957ab8cc",
-    "hash": "sha256-NcXC7Sdbd4F/bcVHj584pJUrJSNiX+fxFylQ+OTkUv0="
+    "etag": "7e7d9355e7412b46a338896fcbdcf5bc",
+    "hash": "sha256-+Z5NVXz5UpZxJOJYD3qrX1m44QJbW5jWrhpggZODQTk="
   },
   "weball26": {
     "url": "https://cg-519a459a-0ea3-42c2-b7bc-fa1143481f74.s3-us-gov-west-1.amazonaws.com/bulk-downloads/2026/weball26.zip",
-    "etag": "2f01ac280d6eb2f8b76862d949277e2e",
-    "hash": "sha256-/zCNiQxNOC4azwplF/S2iarOJ8iEfgv5kvH0kWKh86U="
+    "etag": "6123b3db4b9d99c267c27172b9abca4b",
+    "hash": "sha256-NIsXpU4Q8QnfilgcK6tjeGK5bxeO6RrmYwMyH1ftxbo="
   },
   "oth26": {
     "url": "https://cg-519a459a-0ea3-42c2-b7bc-fa1143481f74.s3-us-gov-west-1.amazonaws.com/bulk-downloads/2026/oth26.zip",
@@ -26,7 +26,7 @@
   },
   "ccl26": {
     "url": "https://cg-519a459a-0ea3-42c2-b7bc-fa1143481f74.s3-us-gov-west-1.amazonaws.com/bulk-downloads/2026/ccl26.zip",
-    "etag": "208a65fa4bbf01c1bc263a97bfdcb898",
-    "hash": "sha256-50/p0/XSFHPqdye3hriQIul76o/gQ3mSHQyyWiMMECA="
+    "etag": "32119f8f48b719d05bae19d7151a7fbb",
+    "hash": "sha256-97qsA8FCRHX1v6pNbwDkr0FzarLAQD4v/DMvijNNWZ4="
   }
 }
