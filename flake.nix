@@ -50,7 +50,6 @@
               url = value.url;
               sha256 = value.hash;
             };
-
           sourceData = builtins.fromJSON (builtins.readFile ./data.json);
 
           rawdata = builtins.mapAttrs helper (removeAttrs sourceData [ "indiv26" ]);
@@ -61,10 +60,12 @@
             sha256 = sourceData.indiv26.hash;
             postFetch = "rm -f $out/by_date/itcont_2026_invalid_dates.txt";
           };
+
+          duckdblatest = pkgs.callPackage ./duckdb.nix { };
         in
         rawdata
         // {
-          inherit indiv26;
+          inherit indiv26 duckdblatest;
         }
         // {
           dbbuild = pkgs.writeShellScriptBin "dbbuild_2026_fec" ''
@@ -93,7 +94,7 @@
           ingestme =
             pkgs.runCommand "ingestme"
               {
-                nativeBuildInputs = with pkgs; [ duckdb ];
+                nativeBuildInputs = with pkgs; [ duckdblatest ];
               } # bash
 
               ''
@@ -152,9 +153,11 @@
           #    pkgs.writeShellScriptBin "load"
           #    ''pg_restore -h localhost -d bread -v --no-acl --no-owner ${self'.packages.sched_a}'';
           sendb = pkgs.writeShellScriptBin "sendb" "psql -h localhost -d bread";
+
+          duckdblatest = pkgs.callPackage ./duckdb.nix { };
         in
         {
-          default = pkgs.mkShell {
+          research = pkgs.mkShell {
             packages = with pkgs; [
               # Add the process-compose app in the devShell
               jq
@@ -164,7 +167,7 @@
               cowsay
               pgcli
               sqlfluff
-              duckdb
+              duckdblatest
               pkgs.texliveSmall
               (
                 (quarto.override {
