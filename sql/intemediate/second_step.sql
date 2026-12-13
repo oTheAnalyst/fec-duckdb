@@ -1,17 +1,17 @@
-/*      
+/*
         transaction_type,
         transaction_id,
         transaction_date,
         transaction_amount,
 */
 
-DROP sequence if EXISTS joiner;
-CREATE sequence joiner;
-CREATE OR REPLACE TABLE inter.joiner_contributors_s2 AS 
-with mega_contributors as (
-SELECT
+DROP SEQUENCE IF EXISTS joiner;
+CREATE SEQUENCE joiner;
+CREATE OR REPLACE TABLE inter.joiner_contributors_s2 AS
+WITH mega_contributors AS (
+    SELECT
         committee_identification,
-        'individual contribution'::varchar AS contribution_type,
+        'individual contribution'::VARCHAR AS contribution_type,
         transaction_type,
         transaction_id,
         transaction_date,
@@ -29,15 +29,15 @@ SELECT
         occupation,
         memo_code,
         memo_text,
-        'NA' as candidate_id,
-        fec_record_number 
+        'NA' AS candidate_id,
+        fec_record_number
 
-FROM
+    FROM
         inter.individual_contributions_s1
-UNION ALL 
-SELECT
+    UNION ALL
+    SELECT
         committee_identification,
-        'one committee to another'::varchar AS contribution_type,
+        'one committee to another'::VARCHAR AS contribution_type,
         transaction_type,
         transaction_id,
         transaction_date,
@@ -47,22 +47,22 @@ SELECT
         primary_general_indicator,
         image_number,
         entity_type,
-        name as contributor_lender_name,
+        name AS contributor_lender_name,
         city,
         state,
         zip_code,
         employer,
         occupation,
-        memo_cd as memo_code,
+        memo_cd AS memo_code,
         memo_text,
-        'NA' as candidate_id,
+        'NA' AS candidate_id,
         fec_record_number
-FROM
+    FROM
         inter.one_commitee_to_another
-UNION ALL
-SELECT 
+    UNION ALL
+    SELECT
         committee_identification,
-        'commitee to candidate'::varchar AS contribution_type,
+        'commitee to candidate'::VARCHAR AS contribution_type,
         transaction_type,
         transaction_id,
         transaction_date,
@@ -72,7 +72,7 @@ SELECT
         primary_general_indicator,
         image_number,
         entity_type,
-        name as contributor_lender_name,
+        name AS contributor_lender_name,
         city,
         state,
         zip_code,
@@ -82,11 +82,12 @@ SELECT
         memo_text,
         candidate_id,
         fec_record_number
-FROM inter.commitees_to_canidates_s1
+    FROM inter.commitees_to_canidates_s1
 )
-   select *,
-        nextval('joiner')::bigint as internal_id
-        from mega_contributors
-;
-alter table inter.joiner_contributors_s2
-           add primary key (internal_id);
+
+SELECT
+    *,
+    nextval('joiner')::BIGINT AS internal_id
+FROM mega_contributors;
+ALTER TABLE inter.joiner_contributors_s2
+ADD PRIMARY KEY (internal_id);
