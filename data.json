@@ -1,32 +1,32 @@
 {
   "cm26": {
     "url": "https://cg-519a459a-0ea3-42c2-b7bc-fa1143481f74.s3-us-gov-west-1.amazonaws.com/bulk-downloads/2026/cm26.zip",
-    "etag": "bf9c36167a65f533d174e5a5f9cff66c",
-    "hash": "sha256-LiDrP7UJP3RJ0dhIOR3vVg5+94aYmnq6+3EnFX85NM4="
+    "etag": "ae9023d711a4e95f482a3f86dca290dd",
+    "hash": "sha256-Sbkb7hJGPQrdPjLvH/tBrn2UFXaKoo2R8x5V7ASsHqg="
   },
   "weball26": {
     "url": "https://cg-519a459a-0ea3-42c2-b7bc-fa1143481f74.s3-us-gov-west-1.amazonaws.com/bulk-downloads/2026/weball26.zip",
-    "etag": "f78a52add31d73e210fb01a06ff2563d",
-    "hash": "sha256-+69yeq+0uNmDv3udC8T8/vzCoQ9WjId2qYjfJ4JwXyk="
+    "etag": "0aa087b9d7d7a3abc2e73e0df45e5949",
+    "hash": "sha256-NeX0+BZ7bQ4/btscnPUEIY+cK7Y8002M9+nRelAD7F4="
   },
   "oth26": {
     "url": "https://cg-519a459a-0ea3-42c2-b7bc-fa1143481f74.s3-us-gov-west-1.amazonaws.com/bulk-downloads/2026/oth26.zip",
-    "etag": "8c11083c1b9c6c2478dc9ba0c5067b70-28",
-    "hash": "sha256-nbEnzTrbzZNYrXgQe2IzJWX3cS0x0r/c2TwElVJfwc4="
+    "etag": "989d27ab3f50375bc9116249fc923200-28",
+    "hash": "sha256-u0rvQoTmmcJtsaUPA5o70go/LdeBatgIgnAoDKi5gzE="
   },
   "indiv26": {
     "url": "https://cg-519a459a-0ea3-42c2-b7bc-fa1143481f74.s3-us-gov-west-1.amazonaws.com/bulk-downloads/2026/indiv26.zip",
-    "etag": "2efb4dcd195eb1d87c223260c1bc6088-322",
-    "hash": "sha256-b1AZ/8VOkLCM5Jm1mD1O/zyJlisLA+yHWzXL7nsiKrg="
+    "etag": "67dda6457418c7ca5dfa1d7b2a6c36f9-326",
+    "hash": "sha256-GFOfRx3qHgqiyXFXzbL7afkcuwnJLjJVahdcMR6BVt0="
   },
   "pass226": {
     "url": "https://cg-519a459a-0ea3-42c2-b7bc-fa1143481f74.s3-us-gov-west-1.amazonaws.com/bulk-downloads/2026/pas226.zip",
-    "etag": "cb6be2a5bb8e1838a9eefdc3958a6b5f-2",
-    "hash": "sha256-FN0dPTUSGxi/GJkt8SkYz9beHZLdxdDhkuKY/LwOpck="
+    "etag": "9852e4d34dc2eeae6da4365361ea8641-2",
+    "hash": "sha256-ZVn3sdmjdBKGsGM7mgjEiUVnCdHO7JiF4qHNX+MII0E="
   },
   "ccl26": {
     "url": "https://cg-519a459a-0ea3-42c2-b7bc-fa1143481f74.s3-us-gov-west-1.amazonaws.com/bulk-downloads/2026/ccl26.zip",
-    "etag": "cfebda26a01128be05dae7a76abf955e",
-    "hash": "sha256-dHHAj1pv3eHQ9PNlq5K0SNdvv/NwuI5QYV+2+sBSFUc="
+    "etag": "b247c89235e998ec0f9b3ca48934a020",
+    "hash": "sha256-JZnUqrmqBZZToKkIe6+KZUjgfvEydoLzss63vAjKmHs="
   }
 }
