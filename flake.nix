@@ -68,7 +68,7 @@
           inherit indiv26 duckdblatest;
         }
         // {
-          dbbuild = pkgs.writeShellScriptBin "dbbuild_2026_fec" ''
+          dbbuild = pkgs.writeShellScriptBin "dbbuild--fec-2026" ''
             ./update.sh
             FILE=./database.db
             ls -l $FILE
@@ -80,7 +80,7 @@
             echo "database building ... please wait 5 minutes" |
             cowsay
             nom build .#ingestme
-            cp result/database.db .
+            cp result/database.db ./
             chmod u+w database.db
             rm -rf result
             duckdb database.db < ./sql/intemediate/first_step.sql
@@ -93,6 +93,40 @@
 
           ingestme =
             pkgs.runCommand "ingestme"
+              {
+                nativeBuildInputs = with pkgs; [ duckdb ];
+              } # bash
+
+              ''
+                mkdir -p $out
+                duckdb $out/database.db -c "
+                create schema stg;
+                create view stg.committee_master as select *
+                from read_csv('${self.packages.${system}.cm26}/cm.txt',all_varchar=true,header=false,ignore_errors=true);
+
+                create view stg.candidate_summary as select *
+                from read_csv('${
+                  self.packages.${system}.weball26
+                }/weball26.txt',all_varchar=true,header=false,ignore_errors=true);
+
+                create view stg.one_commitee_to_another as select *
+                from read_csv('${self.packages.${system}.oth26}/itoth.txt',all_varchar=true,header=false,ignore_errors=true);
+
+                create view stg.individual_contributions as select *
+                from read_csv('${indiv26}/itcont.txt',all_varchar=true,header=false,ignore_errors=true);
+
+                create view stg.committees_to_canidates_independent_expenditures as select *
+                from read_csv('${
+                  self.packages.${system}.pass226
+                }/itpas2.txt',all_varchar=true,header=false,ignore_errors=true);
+
+                create view stg.candidate_commitee_linkage as select *
+                from read_csv('${self.packages.${system}.ccl26}/ccl.txt',all_varchar=true,header=false,ignore_errors=true);
+                "
+              '';
+
+          ingestme_test =
+            pkgs.runCommand "ingestme_test"
               {
                 nativeBuildInputs = with pkgs; [ duckdblatest ];
               } # bash
@@ -148,10 +182,6 @@
             DBI
             ggplot2
           ];
-
-          #  load =
-          #    pkgs.writeShellScriptBin "load"
-          #    ''pg_restore -h localhost -d bread -v --no-acl --no-owner ${self'.packages.sched_a}'';
           sendb = pkgs.writeShellScriptBin "sendb" "psql -h localhost -d bread";
 
           duckdblatest = pkgs.callPackage ./duckdb.nix { };
@@ -163,11 +193,11 @@
               jq
               self.packages.${system}.dbbuild
               sendb
+              duckdb
               nix-output-monitor
               cowsay
               pgcli
               sqlfluff
-              duckdblatest
               pkgs.texliveSmall
               (
                 (quarto.override {
@@ -196,6 +226,14 @@
                         cowsay
 
               '';
+          };
+          duckdb-tester = pkgs.mkShell {
+            packages = with pkgs; [
+             duckdblatest 
+            ];
+            inputsFrom = with self.devShells.${system};  [
+              research
+            ];
           };
         }
       );
