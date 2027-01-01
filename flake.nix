@@ -49,6 +49,7 @@
             pkgs.fetchzip {
               url = value.url;
               sha256 = value.hash;
+              meta.description = value.description;
             };
           sourceData = builtins.fromJSON (builtins.readFile ./data.json);
 
