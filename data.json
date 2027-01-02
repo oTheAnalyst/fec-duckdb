@@ -1,14 +1,14 @@
 {
   "cm26": {
     "url": "https://cg-519a459a-0ea3-42c2-b7bc-fa1143481f74.s3-us-gov-west-1.amazonaws.com/bulk-downloads/2026/cm26.zip",
-    "etag": "fa5b8f6fcbeacfcd92e60ebfa6a7d6bf",
+    "etag": "d77b2f74354f46b3242d268dfe14fb31",
     "hash": "sha256-aG4joIOatNOwnQmyJUKVKwFyiMNvkRSE5c8r1ltH/pc=",
     "description": "The committee master file contains one record for each committee registered with the Federal Election Commission."
   },
   "weball26": {
     "url": "https://cg-519a459a-0ea3-42c2-b7bc-fa1143481f74.s3-us-gov-west-1.amazonaws.com/bulk-downloads/2026/weball26.zip",
-    "etag": "ad9f16b9099f5d987a3a306ed122a8b0",
-    "hash": "sha256-NC0+4tloBHOQ5YHDEVLa92y0FBoHCKITp/NGIuUFtp8=",
+    "etag": "5008314ba237d711d80974066139fa96",
+    "hash": "sha256-k6l5vXs6glGBRDUNQHiqVXpfbo1Elqa72GlQZRGRRbM=",
     "description": "The all candidate summary file contains one record including summary financial information for all candidates who raised or spent money during the period no matter when they are up for election."
   },
   "oth26": {
@@ -31,7 +31,7 @@
   },
   "ccl26": {
     "url": "https://cg-519a459a-0ea3-42c2-b7bc-fa1143481f74.s3-us-gov-west-1.amazonaws.com/bulk-downloads/2026/ccl26.zip",
-    "etag": "3fb2e1dc7b61521a493d065c813c7584",
+    "etag": "48a06851634b3b2b7f20cb72fa749714",
     "hash": "sha256-GftwHysVafxEGlDpASuWAQuaA7Ez+YdP72ifH309O6Y=",
     "description": "This file contains one record for each candidate to committee linkage."
   }
